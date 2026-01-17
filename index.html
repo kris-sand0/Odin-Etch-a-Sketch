@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etch-a-Sketch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app" role="application" aria-label="Etch a Sketch">
+        <header>
+            <div class="controls" role="group" aria-label="Controls of Etch-a-Sketch">
+                <label for="sizeRange">Size: <span id="sizeLabel">16</span>x<span id="sizeLabel2">16</span></label>
+                <input id="sizeRange" type="range" min="2" max="64" value="16" />
+                <button id="blackBtn" aria-pressed="true">Black</button>
+                <button id="rainbowBtn">Rainbow</button>
+                <button id="shadeBtn">Shade</button>
+                <button id="eraseBtn">Erase</button>
+                <button id="clearBtn">Clear</button>
+            </div>
+        </header>
+        <main id="grid" aria-live="polite"></main>
+
+        <footer> Move the cursor to draw. Touch/drag on mobile devices.
+    </footer>
+        <script src="script.js" defer></script>
+</body>
+</html>

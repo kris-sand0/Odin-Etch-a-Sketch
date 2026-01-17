@@ -1,0 +1,112 @@
+:root{
+    --gap: 1px;
+    --cols: 16;
+    --cell-bg: #ffffff;
+    --control-bg: #f7f7f8;
+    --accent: #111827;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+    background: linear-gradient(180deg, #f3f4f6, #ffffff);
+    color: var(--accent);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2rem;
+}
+
+.app{
+    width:100%;
+    max-width:900px;
+    background: white;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(16, 24, 40, 0.8);
+    padding:1.25rem;
+}
+
+header{
+    display:flex;
+    gap:0.5rem;
+    align-items:center;
+    margin-bottom:1rem;
+    flex-wrap:wrap;
+}
+
+.controls{
+    display:flex;
+    gap:0.5rem;
+    align-items:center;
+    flex-wrap:wrap;
+    background:var(--control-bg);
+    padding:0.5rem;
+    border-radius:8px;
+}
+
+label{
+    font-size:0.9rem
+}
+
+input[type="range"]{
+    width:160px
+}
+
+button{
+    background: white;
+    border:1px solid #e5e7eb;
+    padding:0.4rem 0.6rem;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button.active{
+    border-color: #111827;
+    background: #111827;
+    color: white;
+}
+
+main{
+    display:grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(var(--cols), 1fr);
+    grid-template-rows: repeat(var(--cols), 1fr);
+    background: #d1d5db;
+    border-radius: 8px;
+    padding: var(--gap);
+    height: min(70vh, 720px);
+    overflow: hidden;
+}
+
+.cell{
+    background: var(--cell-bg);
+    width: 100%;
+    height: 100%;
+    user-select:none;
+    outline:none;
+}
+
+.cell:focus{
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+footer{
+    margin-top: 0.75rem;
+    text-align:right;
+    font-size:0.85rem;
+    color:#374151;
+}
+
+@media (max-width:600px){
+    main{
+        height:60vh;
+    }
+    input[type="range"]{
+        width:120px;
+    }
+}
